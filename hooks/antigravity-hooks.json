@@ -1,0 +1,28 @@
+﻿{
+  "coucou": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\abdal\\AppData\\Local\\Coucou\\bin\\coucou-hook.exe --agent antigravity PostToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\abdal\\AppData\\Local\\Coucou\\bin\\coucou-hook.exe --agent antigravity Stop",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

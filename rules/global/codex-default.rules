@@ -1,0 +1,2 @@
+prefix_rule(pattern=["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "if (Test-Path package.json) { Get-Content package.json -Raw }"], decision="allow")
+prefix_rule(pattern=["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "$p='src/lib/server/api/ai.ts'; $c=Get-Content -LiteralPath $p; $start=700; $end=980; for($i=$start;$i -le $end;$i++){ if($i -le $c.Length){ '{0,5}: {1}' -f $i,$c[$i-1] } }"], decision="allow")

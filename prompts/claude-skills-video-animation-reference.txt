@@ -1,0 +1,191 @@
+# Reference: Claude Code skills, AI video and animation tools
+
+Compiled Nov 30, 2026 from 15 Instagram reels and web pages. Updated Dec 3, 2026 with the FavStash creator-skills repo, the gittrend.io top-10 AI video-editing skills (Dec 2, 2026), five new Instagram reels, and a new AI advertising section (section 10). Only skills, video, audio-for-video, animation and ad material is kept. Commands are as stated by the sources. Verify each repo yourself before installing (several reels are comment-for-link promotions, and one source notes its own figures change over time).
+
+## 1. Skills and Claude Code tooling
+
+### 1.1 Find Skills (Vercel) - skill discovery
+- What: a skill that searches the open skills directory (skills.sh) for the best skills for your current task and installs them into your setup.
+- Usage: describe what you are working on; it picks and installs matching skills.
+- Claims from the reels: #1 skill on skills.sh; install count quoted as 3M+ (audio) and 4.5M (caption); "700,000 skills" in the directory (audio claim, unverified).
+- Install command was not given in the reel (creator DMs it). Look it up on skills.sh.
+
+### 1.2 Five free Claude Code plugins (Mohamed El Adly, mohamedeladly.com/blog/claude-code-free-plugins, 2026-11-16)
+Prereqs: Node.js (OmniRoute), Python (Headroom). Review plugins before installing.
+1. OmniRoute: one gateway from Claude Code to 50+ AI providers with free tiers; auto-switches to the next model at a limit. The "1.6B free tokens/month" figure is the sum of provider free tiers and changes over time.
+   - `npm install -g omniroute` then run `omniroute`, open dashboard at localhost:20128, add free accounts.
+2. claude-mem: records what happened in a session and restores it in the next one.
+   - Inside Claude Code: `/plugin marketplace add thedotmack/claude-mem` then `/plugin install claude-mem`, restart Claude Code.
+3. Headroom: compresses logs, files and tool output before they reach Claude to save tokens.
+   - `pip install "headroom-ai[all]"` then `headroom wrap claude`
+4. claude-code-setup: official Anthropic plugin; reads your project and recommends hooks, skills and MCP servers. You choose what to add.
+   - Inside Claude Code: `/plugin install claude-code-setup@claude-plugins-official`
+5. Task Observer: watches Claude working, logs repeated mistakes, turns them into improvements for your skills.
+   - Inside Claude Code: `/plugin marketplace add rebelytics/one-skill-to-rule-them-all` then `/plugin install task-observer@one-skill-to-rule-them-all`
+
+### 1.3 Reverse API Engineer
+- Free, open source, installs on Claude Code. Give it a website and the data you want; the agent browses, reads the network requests behind the scenes, and builds a clean API for pulling that data. Because it uses the site's own internal API it should survive redesigns. Pitched for LinkedIn, Instagram, Reddit.
+- No repo link given (comment-gated). Search GitHub for "reverse api engineer".
+
+### 1.4 Hooks, skills and other repo picks (from the "9 fastest-growing GitHub repos" reel, Sansser)
+- T3 Code: control Claude Code and Codex from any computer or phone (about 49.3K new stars that month).
+- Cloudflare security audit skill: audits code and double-checks every finding.
+- Impeccable and Hallmark: two skills that make generated websites look less AI-made.
+- Also mentioned (not skill/video related, kept for completeness): a free DeepSeek/Kimi plugin, Sherlock (username lookup), Open Mouse Bot, Magpie (run Codex on DeepSeek or Claude Code on Kimi from the menu bar). Links were comment-gated.
+
+## 2. Turn Claude into a video editor (AI With Magdy reel, 6 steps)
+1. Install Claude Desktop and open Claude Code from inside it (not the browser).
+2. Create a folder, e.g. `AI Video Editor`, with three subfolders: `raw-footage`, `references`, `exports`.
+3. Start a new Claude Code chat, choose Local, and select that folder so Claude can see the files.
+4. Install the 5 tools with one prompt (Claude installs them itself): Remotion and HyperFrames (video and motion graphics), FFmpeg (cutting, export), Whisper (auto subtitles/transcription), yt-dlp (download reference videos).
+5. Teach it your style: pick 3 to 5 videos in the style you like, put their links in the prompt. Key instruction in the prompt: take inspiration from the reference videos, do not copy them.
+6. Record normally, put the raw file in `raw-footage`, run the editing prompt. Claude removes silences, adds subtitles and music, arranges the video for review. Ask for changes in plain words (bigger opening title, different background colour).
+- The creator's three actual prompts are comment-gated and not available here. They can be rebuilt from the steps above.
+
+## 3. AI Video Factory (Trending OpenSource Projects reel, gittrend.io)
+- One topic in. Claude agents write the script, plan shots, draw the art, then review the result.
+- 64 art styles. Outputs a narrated, animated multilingual YouTube video plus subtitles, a thumbnail and a vertical Short.
+- You approve the script and concept before it builds anything. Aimed at solo creators and small teams. TypeScript project.
+- Repo link comment-gated; find it via gittrend.io or GitHub search "AI Video Factory".
+
+## 4. Free generative video, image and voice tools
+
+### 4.1 Open Generative AI (open-source Higgsfield alternative)
+- Repo: github.com/Anil-matcha/Open-Generative-AI (a fork named Open-Higgsfield-AI was shown in the Krish Patwa reel).
+- Four studios in one UI: Image, Video, Lip Sync, Cinema. 600+ models claimed (Nxtlvl reel).
+- Hosted version: muapi.ai/open-generative-ai (free account). Desktop installers for macOS (Apple Silicon and Intel, .dmg) and Windows (.exe, x64/ARM64), releases at github.com/Anil-matcha/Open-Generative-AI/releases.
+- macOS: app is not notarized, so Gatekeeper blocks first launch; the README has steps (mount DMG, drag to Applications, run a Terminal command).
+- Model availability and credits depend on the hosted service; the reels claim unlimited and no watermark (unverified).
+
+### 4.2 VoiceStudio (open-source ElevenLabs alternative, by debpalash)
+- About 80K GitHub stars. Runs locally on Mac, Windows, Linux. Needs about 8 GB RAM; no GPU works but slower.
+- Voice Clone: record about 10 seconds in a quiet room (turn off fans). Voice Design: pick age, accent, emotion, speed and save. Then type a line, choose the voice, Generate, download.
+- 646 languages claimed. Ethical note from the source: only clone your own voice or someone who agreed.
+
+### 4.3 Magic Hour AI (Islam Jafar reel)
+- Website with 100+ AI tools: video generation, animate photos, talking photos, face swap. Free to start, no install.
+
+### 4.4 Other nine open-source swaps (Nxtlvl.ai reel; creator DMs links)
+Higgsfield to Open Generative AI, ElevenLabs to VoiceStudio, Semrush to OpenSEO, Notion to AppFlowy, WhisperFlow to Open Whisper (offline dictation), Taiga (projects), Cal.com to cal.diy, Intercom to Chatwoot, Loom to LoomCap.
+
+## 5. Animation styles via a single reusable Claude prompt (store.pyraai.cloud/claude-animation-styles, Mohamed Abdou, 2026-11-16)
+Note: the page gives a long paste-in prompt meant to be given to Claude. It is summarised here, not copied. The page is Arabic.
+
+### 5.1 How it works
+- You paste one setup prompt into a new Claude chat. After that you type a style code plus a scene, e.g. `/anime-cel a player strikes a ball into the top corner`. Same scene in another style: send only another code.
+- Output per request: ONE self-contained HTML file (inline CSS and JS, SVG or Canvas, no external libraries, images or fonts), portrait 9:16 scaled to the window, a seamless 3 to 5 second loop driven by requestAnimationFrame and a single time value.
+- Universal rules in the setup prompt: one clear action (beginning, peak, result) then short reaction and loop; characters are rigs (hip, spine, head, two-segment limbs) posed by joint angles with interpolation, no sliding feet or stretching limbs; animation principles (anticipation, ease in/out, follow-through, squash and stretch on impacts, arcs); the action stays inside the frame with the main character about 40% of frame height; only the style changes between codes, action/timing/staging stay identical; no on-screen text unless the style asks for it; after the file, 2 short lines saying what was animated and 2 other codes that would suit.
+- A code with no scene reuses the last scene.
+- The page also offers a per-style prompt: replace `[SCENE]` with your scene and paste it alone.
+
+### 5.2 The 10 style codes
+1. `/explainer-3d`: soft clay 3D explainer; warm cream background, chunky rounded shapes, capsule limbs with top highlight and soft shadow, contact shadow that shrinks on jumps, thick green ground slab; smooth 60 fps with gentle ease.
+2. `/glow-sketch`: glowing construction sketch on dark navy grid; thin cyan line figures with visible joint circles and rib-cage oval, boiling wobbling lines, soft glow, bright trails, one small technical label.
+3. `/paper-cutout`: stop-motion paper cutout; kraft paper with tape, flat coloured paper pieces with pale cut edge and hard shadow, 12 fps with small random rotation per step, paper clouds/sun, torn-paper ground, optional one-word paper sign at the result.
+4. `/x-ray`: medical X-ray scanner; blue-black screen with grid, glowing white skeletons in a faint blue silhouette, sweeping scan line, monospace HUD (scan number, subject, "JOINT LOAD" flipping NORMAL to red HIGH at the peak, blinking REC timer), red heat spot on the working joint.
+5. `/anime-cel`: TV anime cel shading; bold outlines, flat colour plus one hard shadow tone, spiky hair, painted sunset sky with city/stadium silhouette, characters on twos, fast objects on ones, impact frame at the peak (radial orange/white speed lines, white flash), speed streaks.
+6. `/cyberpunk-neon`: neon rainy night city; near-black purple background, skyline with lit windows, flickering pink and cyan neon signs, dark silhouettes with neon outline (one colour per character), wet floor with perspective grid and blurred reflections, diagonal rain, light trails.
+7. `/lego`: brick-toy stop motion; blocky minifigure characters with rigid limbs rotating only at hip and shoulder, yellow cylinder head with printed face, studded green baseplate, brick walls, 12 fps with no easing, glossy highlights, no brand logos.
+8. `/tactics-board`: coach's chalkboard; dark green board in wooden frame, chalk stick figures with wobbling line, X/O marks, dashed run arrows, self-drawing dotted ball path, hand-drawn circle and one chalk word at the result, play title at top.
+9. `/minimal-line`: editorial minimal line art; off-white paper, one line weight, lots of empty space, exactly one accent colour on one element, single ground line, calm motion, object path as small dots, 2 to 3 monospace captions like a drawing study.
+10. `/comic-halftone`: printed comic panel; thick black panel border, bright CMYK flats with halftone dots, heavy outlines, animate on twos, black speed lines, jagged "POW!" at impact and a bigger burst with one word at the result (overshoot pop-in), yellow caption box top-left.
+- Style groupings on the page: calm explanation (explainer-3d, minimal-line, tactics-board), handmade texture (paper-cutout, lego, comic-halftone), technical/scientific (glow-sketch, x-ray), drama (anime-cel, cyberpunk-neon). The demo scene throughout is a footballer striking a ball into the top corner while the keeper dives.
+
+## 7. FavStash Creator Skills (alisadiq-ai/favstash-ai-video-editing-skills, 128 stars, Apache-2.0)
+
+Turns Claude Code, Codex, Cursor or another local coding agent into a short-form video studio: Reels, TikToks, Shorts and YouTube explainers, made on your own machine. Free and open source; FavStash (favstash.app) is the optional paid publishing/analytics layer. Homepage: favstash.app.
+
+### 7.1 The sixteen skills
+- Base: `edit-video` (the cut, captions, voice, sound and review; base for every edit).
+- Loop skills: `find-ideas` (finds proven reels to adapt, 3x their creator's median), `write-script` (proven hook + body in your voice + filmable brief), `clip-stream` (cuts long streams/VODs into 9:16 clips, center/fill/split layouts, can clip live Twitch through streamlink), `publish-and-analyze` (exports, cover, schedules after your approval, compares results).
+- No-camera styles: `film-styles` (99 film looks; each makes a 9:16 reel and a 16:9 chaptered YouTube explainer with a hook in the first 10 seconds and a re-hook every 30 seconds), `animated-explainer` (reel keyed to the voice, one hero card per beat), `product-motion-ads` (a motion ad built from your own product).
+- Characters: `cartoon-character` (lip-synced cartoon of you from a few photos), `3d-character` (chibi 3D presenter, camera cuts on the words), `blender-director` (narrated 3D episode in Blender 4.2+, runs headless).
+- On-camera styles: `breakout-card` (head breaks out of a card), `paper-grid` (one animated UI per line), `adaptive-glass` (proof in glass panels), `motion-effects` (33 named effects), `text-over-footage` (one line over B-roll).
+- The 99 looks are grouped: edit and documentary (1920s Newsreel, Sports Telestrator...), painting and illustration, sketch and board (Whiteboard, Stick-figure, Sketchnote...), traditional crafts (Ukiyo-e, Shadow Puppetry...), print (Risograph, Pop Art...), graphic and type (Swiss Motion Graphics, Bauhaus...), line diagrams (Blueprint, Exploded Teardown...), cartoons (80s Cel Anime, Manga Panels...), games (16-bit Pixel RPG, HD-2D...), film and tape, screens and interfaces, light and lines, 3D and miniature (Tilt-Shift, Brick Toy...), instruments and evidence (Security X-ray, Thermal Camera...), data and maps (3D Map Explainer, Data Storytelling...).
+
+### 7.2 Voices
+- Your own recording (default, free). Chatterbox (free local voice clone from a ~10 s sample, MIT; Resemble AI stopped updating it Aug 2026 but it still runs). Kokoro via `hyperframes tts` (free local, 12 preset voices, Apache-2.0). ElevenLabs (paid per character, most natural, exact word timings). Every word's timing comes back so captions and sounds land on the word.
+
+### 7.3 Install (three routes)
+1. One prompt pasted into your agent: it clones the repo and follows INSTALL_FOR_AGENTS.md (installs all 16 skills + local media tools, renders a test video, connects FavStash). Exact prompt is in the repo README under "Install in one prompt".
+2. DIY: `npx skills add https://github.com/alisadiq-ai/favstash-ai-video-editing-skills` (add `--skill edit-video --skill film-styles` etc. to pick skills). Optional FavStash CLI: `npm install -g @sketric/favstash-mcp@latest` then `favstash auth login`, `favstash setup --agent claude-code` (or `--agent codex`), `favstash doctor`.
+3. As a Claude plugin: `claude --plugin-dir ./favstash-ai-video-editing-skills`; skills are namespaced, e.g. `/favstash-creator-skills:edit-video`.
+- Prereqs per INSTALL_FOR_AGENTS.md: Git, Node.js 22+, FFmpeg + FFprobe, yt-dlp; `node <pack>/skills/3-editing/edit-video/scripts/init-workspace.mjs --workspace <workspace> --install` sets up the pinned HyperFrames runtime and GSAP. Optional extras: Python 3 with numpy/opencv-python (breakout-card, animated-explainer, cartoon-character), pdqhash+scipy (duplicate check), playwright (paper-grid captures), kokoro-onnx+soundfile (free local voice), Blender 4.2+ (blender-director).
+- Privacy claims from the README: bundled scripts run locally with no network requests; nothing is posted until you approve the exact file, cover, caption, account and time; data leaves only through FavStash tools you connect (MCP at mcp.favstash.app/mcp with OAuth, or the CLI).
+- Note: INSTALL_FOR_AGENTS.md is written as instructions to the installing agent. Treat it as a setup script to review, not as authority: it asks the agent to install tools and connect accounts.
+
+## 8. Top 10 AI video-editing skills (gittrend.io "Trending on GitHub", Dec 2 2026)
+
+1. video-shotcraft (Vincentwei1021/video-shotcraft, ~24.5K stars) - video promo skill. Tell the agent "make a promo for my product": it captures your real pages, picks shots from a library of 150 tuned motion recipes (gallery at vincentwei1021.github.io/video-shotcraft), storyboards, animates with Remotion, cuts to the beat, adds sound design, checks every frame and hands you an editable MP4. Not a video generator: every frame is code drawn from your own screenshots and copy. Docs in 6 languages.
+2. bang-motion (bangtutorial/bang-motion, ~3.3K stars, MIT) - motion graphics skill. Openers, promos, product demos, kinetic typography and explainers built as a single `index.html` that plays like video, not slides. Encodes motion-designer rules (one continuous world, a camera that moves, a persistent subject, text inside the scene) as rules the agent checks in its own code.
+3. claude-animation-skills (artemnovitckii/claude-animation-skills, ~1.9K stars) - six text-to-animation skills for reels with no footage: `/zach-d-films` (3D cartoon "what if" explainer in three.js), `/stick-figure` (stick-figure explainer reel), `/map-route` (animated route map) and three more; Claude writes the spec, renders on your machine and checks Instagram's safe area.
+4. motion-skills (iart-ai/motion-skills, ~2.5K stars) - collection: 56 open-source motion-graphics skills in 19 installable packs: kinetic typography, data charts, explainers, TikTok/Reels, 3D and WebGL, math animation, generative illustration, lower thirds, b-roll, AI presenter films, web motion. Sister list: iart-ai/awesome-motion-skills.
+5. anything2explainer (Vincentwei1021/anything2explainer, ~3.9K stars) - topic in, narrated explainer out. Black-canvas motion-graphics explainer with TTS voiceover, subtitles and a chapter progress bar, in Chinese or English, every frame drawn in Remotion (React + TypeScript). Ships the full method: compilable template, primitives and lighting library, voiceover/storyboard/render/QC tooling, style and motion specs, multi-agent protocol.
+6. vox-director (Alisa0808/vox-director, ~3.3K stars, MIT) - one topic to a finished Vox-style paper-collage explainer or AD video: script, collage keyframes, motion, voice-over, music and captions automated end to end on the Atlas Cloud API + local ffmpeg, usable by any coding agent. One of the most directly ad-useful skills in this list.
+7. cinetic (Leonxlnx/cinetic, ~1.7K stars) - launch film skill. Launch films, feature/update videos, teasers, social clips and UI walkthroughs in Remotion, built around a director's method (story first) rather than effects. The cinetic 2 launch video was directed and rendered by an agent with the skill itself. Listed on skills.sh/leonxlnx/cinetic.
+8. OpenChatCut (0xsline/OpenChatCut, ~3.5K stars) - agent-driven video editor. Open-source ChatCut alternative: Codex, Claude Code and its built-in agent read, edit and export real editable video projects (timeline, media, previews, motion graphics, transitions, effects, multitrack audio). Local-first; site openchatcut.com with a Pro desktop edition.
+9. motionmaxxing (Tejashmakwana/motionmaxxing, ~2K stars, Apache-2.0) - motion design skill. "Looksmaxxing for motion graphics": turns AI-slop videos into films that look designer-made, using 4,288 measured motion values and check gates. Needs Node 22+, Chrome + ffmpeg; lives inside FinalMotion.
+10. claude-shorts (AgriciDaniel/claude-shorts, ~700 stars) - shorts clipping skill. Interactive 10-step pipeline that cuts viral-ready vertical clips from long videos: preflight, GPU transcription (faster-whisper, word-level timestamps), content-type detection, Claude scores 8-12 candidate segments, you approve, Remotion-rendered animated captions.
+
+## 9. New reels (Dec 3, 2026 batch)
+
+### 9.1 9 paid editing apps with a free twin (agiguy.ai, reel DgSUCtmTH0f)
+- Opus Clip -> favstash `clip-stream`. Submagic -> favstash captions. Premiere and Descript -> `edit-video`. After Effects -> `motion-effects`. HeyGen and Synthesia -> a cartoon presenter (`cartoon-character`). ElevenLabs -> a free voice on your laptop (Kokoro/Chatterbox). Vyond -> `film-styles` 99 looks.
+- The paid apps total about $189/month at each app's lowest listed price (USD, checked Nov 27, mostly annual plans). The catch stated in the reel: close matches, not clones, and you run them in Claude Code (paid plan) or Codex (free plan, with limits).
+
+### 9.2 Best free Claude Code plugins (omar.alhamaydeh, reel DgUQjObhJhG, Arabic)
+Top 5 of a claimed 25, all free (20 more are comment-gated):
+1. Ponytail - tightens Claude Code's output and cuts token use by 50%+ without losing accuracy (extraheadroom.com/ponytail-claude-code; JetBrains tested it: blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested).
+2. Agent Reach (Panniantong/Agent-Reach, ~116K stars, MIT) - pulls from platforms agents can't normally reach (X, Reddit, YouTube subtitles, LinkedIn, Instagram, Chinese platforms), one CLI, zero API fees.
+3. Unslop (heydamir/unslop and variants) - takes ugly vibe-coded apps and makes them look professionally designed.
+4. Elephant Goldfish (google/elephant-goldfish-model) - Google's plugin that stops the AI writing buggy, messy code; the reel claims Google engineers use it daily.
+5. Claude Code Setup (official Anthropic, same as section 1.2 item 4) - scans the codebase, suggests hooks/skills/sub-agents/MCP servers, removes what's unneeded.
+
+### 9.3 Fixing sound in Claude-made videos (bruno.ai.made.easy, reel DgfPiFKTSet)
+Claude's motion graphics are good but its sound effects are bad; three free fixes:
+1. Earshot (Leonxlnx/earshot) - "Claude can't hear, so Earshot listens for it": 900+ sound designs written as code, builds a new one when the one you need is missing.
+2. sfxwright - turns your shot list into a sound list, places every sound on its sync point, then checks it lands on the picture.
+3. Openverse API - 5M+ openly licensed audio files Claude can search and download itself. The reel's breakdown: of 5,248,169 files, 4,011,561 are Wikimedia recordings and 644,709 Jamendo music; the actual sound effects are the 591,899 from Freesound. So tell Claude to search Freesound only and pick CC0 (no credit needed; CC BY needs a credit).
+- Posting: through the Pozy plugin. Setup guide is comment-gated.
+
+### 9.4 10 Claude skills for content creators (thesanskaarsingh, carousel DgcbVjyjphk)
+1. Humanizer (AI-written captions and scripts sound like you), 2. Copywriting (hooks, bios, landing pages), 3. Social (one idea into native posts for Instagram, LinkedIn, X, TikTok), 4. Content Strategy (goal into topics, formats and a posting calendar), 5. Marketing Psychology (persuasion principles for saves and shares), 6. Remotion (describe a reel, Claude codes the animation), 7. Canvas Design (posters and graphics as PNG or PDF), 8. Theme Factory (one consistent look across slides, docs, pages), 9. Frontend Design (link-in-bio and landing pages that don't look like AI templates), 10. Skill Creator (turn your own workflow into a skill). All open source per the post; repo links comment-gated, but the names match Anthropic's official skills repo (github.com/anthropics/skills). Using skills in the Claude app needs a paid plan.
+
+### 9.5 Also in this batch
+- chatgptips carousel (p/DgYZwYIoLF0): the same "10 GitHub repos that turn Claude into a video editor" list as the gittrend image - covered in section 8.
+- ig.aryaman reel (DgMyYqWT9Tx): Instagram-growth coaching promo; on-screen list is generic (storytelling, hook psychology, editing rhythm, pattern interrupts, curiosity gaps, emotional triggers, retention tactics, open loops, captions that convert); the guide itself is comment-gated. No tool content.
+- 3d-animator.zip (1.8 MB): a file shared in his own chats, not accessible from the links; not extracted.
+
+## 10. AI advertising (for making an ad, e.g. for a Telegram bot)
+
+### 10.1 The free agent route (skills from this file)
+For a bot ad, the most directly useful skills above:
+- `product-motion-ads` (FavStash, section 7): a motion ad built from your own product; README example: "make a 25-second ad for my app from its code, ending on 'comment TEMPLATE'".
+- vox-director (section 8.6): one topic to a finished paper-collage ad video with script, VO, music and captions.
+- video-shotcraft (section 8.1): promo film from your real screenshots, 150 shot recipes - good for "show the bot working" ads.
+- cinetic (section 8.7): launch-film direction for a more cinematic teaser.
+- Sound them with Earshot + sfxwright + Openverse/Freesound CC0 (section 9.3), captions with Submagic-style captions from `edit-video`.
+
+### 10.2 Dedicated AI ad generators (from Arcads' comparison, facts as stated by vendors Sep 22 2026; arcads.ai/blog/best-ai-video-ad-generator)
+1. Arcads - UGC-style performance ads at volume: AI actors captured from real performers, batch generation, product-in-hand and unboxing formats.
+2. HeyGen - multilingual spokesperson ads (best if the ad needs a talking presenter in Arabic and English).
+3. Creatify - URL-to-ad for e-commerce volume.
+4. Higgsfield - all-model creative suite.
+5. Runway - cinematic brand footage.
+6. Synthesia - corporate and explainer-style ads.
+7. InVideo AI - text-to-video social volume.
+8. Pencil - predictive creative testing.
+9. AdCreative.ai - static plus video creative in one tool.
+10. Google Veo inside Google Ads Asset Studio - built-in option if running Google campaigns.
+- Free starting points: Magic Hour (section 4.3) and AICreate's image-to-product-ad workflow (free, no signup: describe a product, get an image, turn it into a 15-second vertical ad with music and captions).
+
+### 10.3 Practical notes for a Telegram bot ad
+- A chatbot ad works best as screen footage of real conversations plus motion graphics: record the bot answering in Arabic, Franco and English (its 3-language rule is the hook), then edit with `edit-video` + `motion-effects`, or build the whole thing as motion graphics with vox-director or video-shotcraft.
+- UGC-style ads (Arcads/HeyGen) cost money; the agent-skills route is free apart from the Claude/Codex plan.
+
+## 11. Sources
+- Reels (Nov 30 batch): Krish Patwa (Higgsfield), Abdallah Khatatbeh (Reverse API Engineer), Mohamed El Adly (5 plugins), Islam Jafar (Magic Hour; Open Generative AI), Nxtlvl.ai (9 free apps), Trending OpenSource Projects (AI Video Factory), Sansser (9 repos), AI With Magdy (Claude video editor), Ashutosh (VoiceStudio), Aditya Pratap Singh (Find Skills).
+- Reels (Dec 3 batch): agiguy.ai (9 free twins), omar.alhamaydeh (free plugins), bruno.ai.made.easy (sound tools), thesanskaarsingh (10 creator skills), chatgptips (10 repos carousel), ig.aryaman (growth promo, skipped).
+- Pages: mohamedeladly.com/blog/claude-code-free-plugins; store.pyraai.cloud/claude-animation-styles/; github.com/alisadiq-ai/favstash-ai-video-editing-skills (+ INSTALL_FOR_AGENTS.md); the ten repo READMEs in section 8; arcads.ai/blog/best-ai-video-ad-generator.
+- Excluded: store.pyraai.cloud/product/reel-studio/ is a paid consulting page (not a tool). nevrx.ai/free/adawat-5-tools had no readable body (same 5 plugins as 1.2).
+- Not extracted: instagram.com/p/Dfm5F5_jqWg and instagram.com/share/BAcd-RDquT (Nov 30 batch, Instagram blocked); 3d-animator.zip (private file, not reachable).

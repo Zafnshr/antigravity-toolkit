@@ -1,0 +1,10 @@
+﻿{
+    "mcpServers":  {
+                       "graphify":  {
+                                        "command":  "C:/Users/abdal/.local/bin/graphify-mcp.exe",
+                                        "args":  [
+                                                     "C:/Users/abdal/Downloads/NASU AI/graphify-out/graph.json"
+                                                 ]
+                                    }
+                   }
+}

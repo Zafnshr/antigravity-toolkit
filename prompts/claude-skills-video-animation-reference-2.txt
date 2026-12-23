@@ -1,0 +1,98 @@
+# Reference: Claude Code skills, AI video and animation tools
+
+Compiled Nov 30, 2026 from 15 Instagram reels and web pages. Only skills, video, audio-for-video and animation material is kept. Commands are as stated by the sources. Verify each repo yourself before installing (several reels are comment-for-link promotions, and one source notes its own figures change over time).
+
+## 1. Skills and Claude Code tooling
+
+### 1.1 Find Skills (Vercel) - skill discovery
+- What: a skill that searches the open skills directory (skills.sh) for the best skills for your current task and installs them into your setup.
+- Usage: describe what you are working on; it picks and installs matching skills.
+- Claims from the reels: #1 skill on skills.sh; install count quoted as 3M+ (audio) and 4.5M (caption); "700,000 skills" in the directory (audio claim, unverified).
+- Install command was not given in the reel (creator DMs it). Look it up on skills.sh.
+
+### 1.2 Five free Claude Code plugins (Mohamed El Adly, mohamedeladly.com/blog/claude-code-free-plugins, 2026-11-16)
+Prereqs: Node.js (OmniRoute), Python (Headroom). Review plugins before installing.
+1. OmniRoute: one gateway from Claude Code to 50+ AI providers with free tiers; auto-switches to the next model at a limit. The "1.6B free tokens/month" figure is the sum of provider free tiers and changes over time.
+   - `npm install -g omniroute` then run `omniroute`, open dashboard at localhost:20128, add free accounts.
+2. claude-mem: records what happened in a session and restores it in the next one.
+   - Inside Claude Code: `/plugin marketplace add thedotmack/claude-mem` then `/plugin install claude-mem`, restart Claude Code.
+3. Headroom: compresses logs, files and tool output before they reach Claude to save tokens.
+   - `pip install "headroom-ai[all]"` then `headroom wrap claude`
+4. claude-code-setup: official Anthropic plugin; reads your project and recommends hooks, skills and MCP servers. You choose what to add.
+   - Inside Claude Code: `/plugin install claude-code-setup@claude-plugins-official`
+5. Task Observer: watches Claude working, logs repeated mistakes, turns them into improvements for your skills.
+   - Inside Claude Code: `/plugin marketplace add rebelytics/one-skill-to-rule-them-all` then `/plugin install task-observer@one-skill-to-rule-them-all`
+
+### 1.3 Reverse API Engineer
+- Free, open source, installs on Claude Code. Give it a website and the data you want; the agent browses, reads the network requests behind the scenes, and builds a clean API for pulling that data. Because it uses the site's own internal API it should survive redesigns. Pitched for LinkedIn, Instagram, Reddit.
+- No repo link given (comment-gated). Search GitHub for "reverse api engineer".
+
+### 1.4 Hooks, skills and other repo picks (from the "9 fastest-growing GitHub repos" reel, Sansser)
+- T3 Code: control Claude Code and Codex from any computer or phone (about 49.3K new stars that month).
+- Cloudflare security audit skill: audits code and double-checks every finding.
+- Impeccable and Hallmark: two skills that make generated websites look less AI-made.
+- Also mentioned (not skill/video related, kept for completeness): a free DeepSeek/Kimi plugin, Sherlock (username lookup), Open Mouse Bot, Magpie (run Codex on DeepSeek or Claude Code on Kimi from the menu bar). Links were comment-gated.
+
+## 2. Turn Claude into a video editor (AI With Magdy reel, 6 steps)
+1. Install Claude Desktop and open Claude Code from inside it (not the browser).
+2. Create a folder, e.g. `AI Video Editor`, with three subfolders: `raw-footage`, `references`, `exports`.
+3. Start a new Claude Code chat, choose Local, and select that folder so Claude can see the files.
+4. Install the 5 tools with one prompt (Claude installs them itself): Remotion and HyperFrames (video and motion graphics), FFmpeg (cutting, export), Whisper (auto subtitles/transcription), yt-dlp (download reference videos).
+5. Teach it your style: pick 3 to 5 videos in the style you like, put their links in the prompt. Key instruction in the prompt: take inspiration from the reference videos, do not copy them.
+6. Record normally, put the raw file in `raw-footage`, run the editing prompt. Claude removes silences, adds subtitles and music, arranges the video for review. Ask for changes in plain words (bigger opening title, different background colour).
+- The creator's three actual prompts are comment-gated and not available here. They can be rebuilt from the steps above.
+
+## 3. AI Video Factory (Trending OpenSource Projects reel, gittrend.io)
+- One topic in. Claude agents write the script, plan shots, draw the art, then review the result.
+- 64 art styles. Outputs a narrated, animated multilingual YouTube video plus subtitles, a thumbnail and a vertical Short.
+- You approve the script and concept before it builds anything. Aimed at solo creators and small teams. TypeScript project.
+- Repo link comment-gated; find it via gittrend.io or GitHub search "AI Video Factory".
+
+## 4. Free generative video, image and voice tools
+
+### 4.1 Open Generative AI (open-source Higgsfield alternative)
+- Repo: github.com/Anil-matcha/Open-Generative-AI (a fork named Open-Higgsfield-AI was shown in the Krish Patwa reel).
+- Four studios in one UI: Image, Video, Lip Sync, Cinema. 600+ models claimed (Nxtlvl reel).
+- Hosted version: muapi.ai/open-generative-ai (free account). Desktop installers for macOS (Apple Silicon and Intel, .dmg) and Windows (.exe, x64/ARM64), releases at github.com/Anil-matcha/Open-Generative-AI/releases.
+- macOS: app is not notarized, so Gatekeeper blocks first launch; the README has steps (mount DMG, drag to Applications, run a Terminal command).
+- Model availability and credits depend on the hosted service; the reels claim unlimited and no watermark (unverified).
+
+### 4.2 VoiceStudio (open-source ElevenLabs alternative, by debpalash)
+- About 80K GitHub stars. Runs locally on Mac, Windows, Linux. Needs about 8 GB RAM; no GPU works but slower.
+- Voice Clone: record about 10 seconds in a quiet room (turn off fans). Voice Design: pick age, accent, emotion, speed and save. Then type a line, choose the voice, Generate, download.
+- 646 languages claimed. Ethical note from the source: only clone your own voice or someone who agreed.
+
+### 4.3 Magic Hour AI (Islam Jafar reel)
+- Website with 100+ AI tools: video generation, animate photos, talking photos, face swap. Free to start, no install.
+
+### 4.4 Other nine open-source swaps (Nxtlvl.ai reel; creator DMs links)
+Higgsfield to Open Generative AI, ElevenLabs to VoiceStudio, Semrush to OpenSEO, Notion to AppFlowy, WhisperFlow to Open Whisper (offline dictation), Taiga (projects), Cal.com to cal.diy, Intercom to Chatwoot, Loom to LoomCap.
+
+## 5. Animation styles via a single reusable Claude prompt (store.pyraai.cloud/claude-animation-styles, Mohamed Abdou, 2026-11-16)
+Note: the page gives a long paste-in prompt meant to be given to Claude. It is summarised here, not copied. The page is Arabic.
+
+### 5.1 How it works
+- You paste one setup prompt into a new Claude chat. After that you type a style code plus a scene, e.g. `/anime-cel a player strikes a ball into the top corner`. Same scene in another style: send only another code.
+- Output per request: ONE self-contained HTML file (inline CSS and JS, SVG or Canvas, no external libraries, images or fonts), portrait 9:16 scaled to the window, a seamless 3 to 5 second loop driven by requestAnimationFrame and a single time value.
+- Universal rules in the setup prompt: one clear action (beginning, peak, result) then short reaction and loop; characters are rigs (hip, spine, head, two-segment limbs) posed by joint angles with interpolation, no sliding feet or stretching limbs; animation principles (anticipation, ease in/out, follow-through, squash and stretch on impacts, arcs); the action stays inside the frame with the main character about 40% of frame height; only the style changes between codes, action/timing/staging stay identical; no on-screen text unless the style asks for it; after the file, 2 short lines saying what was animated and 2 other codes that would suit.
+- A code with no scene reuses the last scene.
+- The page also offers a per-style prompt: replace `[SCENE]` with your scene and paste it alone.
+
+### 5.2 The 10 style codes
+1. `/explainer-3d`: soft clay 3D explainer; warm cream background, chunky rounded shapes, capsule limbs with top highlight and soft shadow, contact shadow that shrinks on jumps, thick green ground slab; smooth 60 fps with gentle ease.
+2. `/glow-sketch`: glowing construction sketch on dark navy grid; thin cyan line figures with visible joint circles and rib-cage oval, boiling wobbling lines, soft glow, bright trails, one small technical label.
+3. `/paper-cutout`: stop-motion paper cutout; kraft paper with tape, flat coloured paper pieces with pale cut edge and hard shadow, 12 fps with small random rotation per step, paper clouds/sun, torn-paper ground, optional one-word paper sign at the result.
+4. `/x-ray`: medical X-ray scanner; blue-black screen with grid, glowing white skeletons in a faint blue silhouette, sweeping scan line, monospace HUD (scan number, subject, "JOINT LOAD" flipping NORMAL to red HIGH at the peak, blinking REC timer), red heat spot on the working joint.
+5. `/anime-cel`: TV anime cel shading; bold outlines, flat colour plus one hard shadow tone, spiky hair, painted sunset sky with city/stadium silhouette, characters on twos, fast objects on ones, impact frame at the peak (radial orange/white speed lines, white flash), speed streaks.
+6. `/cyberpunk-neon`: neon rainy night city; near-black purple background, skyline with lit windows, flickering pink and cyan neon signs, dark silhouettes with neon outline (one colour per character), wet floor with perspective grid and blurred reflections, diagonal rain, light trails.
+7. `/lego`: brick-toy stop motion; blocky minifigure characters with rigid limbs rotating only at hip and shoulder, yellow cylinder head with printed face, studded green baseplate, brick walls, 12 fps with no easing, glossy highlights, no brand logos.
+8. `/tactics-board`: coach's chalkboard; dark green board in wooden frame, chalk stick figures with wobbling line, X/O marks, dashed run arrows, self-drawing dotted ball path, hand-drawn circle and one chalk word at the result, play title at top.
+9. `/minimal-line`: editorial minimal line art; off-white paper, one line weight, lots of empty space, exactly one accent colour on one element, single ground line, calm motion, object path as small dots, 2 to 3 monospace captions like a drawing study.
+10. `/comic-halftone`: printed comic panel; thick black panel border, bright CMYK flats with halftone dots, heavy outlines, animate on twos, black speed lines, jagged "POW!" at impact and a bigger burst with one word at the result (overshoot pop-in), yellow caption box top-left.
+- Style groupings on the page: calm explanation (explainer-3d, minimal-line, tactics-board), handmade texture (paper-cutout, lego, comic-halftone), technical/scientific (glow-sketch, x-ray), drama (anime-cel, cyberpunk-neon). The demo scene throughout is a footballer striking a ball into the top corner while the keeper dives.
+
+## 6. Sources
+- Reels: Krish Patwa (Higgsfield), Abdallah Khatatbeh (Reverse API Engineer), Mohamed El Adly (5 plugins), Islam Jafar (Magic Hour; Open Generative AI), Nxtlvl.ai (9 free apps), Trending OpenSource Projects (AI Video Factory), Sansser (9 repos), AI With Magdy (Claude video editor), Ashutosh (VoiceStudio), Aditya Pratap Singh (Find Skills).
+- Pages: mohamedeladly.com/blog/claude-code-free-plugins; store.pyraai.cloud/claude-animation-styles/.
+- Excluded: store.pyraai.cloud/product/reel-studio/ is a paid consulting page (not a tool). nevrx.ai/free/adawat-5-tools had no readable body (same 5 plugins as 1.2).
+- Not extracted (Instagram blocked): instagram.com/p/Dfm5F5_jqWg and instagram.com/share/BAcd-RDquT.

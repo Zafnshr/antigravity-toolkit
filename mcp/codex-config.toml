@@ -1,0 +1,62 @@
+model = "gpt-6-luna"
+model_reasoning_effort = "xhigh"
+model_context_window = 1000000
+model_auto_compact_token_limit = 900000
+
+[windows]
+sandbox = "elevated"
+
+[mcp_servers.supabase]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-supabase", "--access-token", "${SUPABASE_ACCESS_TOKEN}"]
+enabled = true
+
+[mcp_servers.postgres]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"]
+enabled = true
+
+[mcp_servers.sequential_thinking]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+enabled = true
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-playwright"]
+enabled = true
+
+[mcp_servers.filesystem]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "c:/Users/abdal/OneDrive - Ain Shams National University/Desktop/New folder web - Copy"]
+enabled = true
+
+[mcp_servers.git]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-git"]
+enabled = true
+
+[mcp_servers.notion]
+url = "https://mcp.notion.com/mcp"
+
+[mcp_servers.stitch]
+enabled = true
+url = "https://stitch.googleapis.com/mcp"
+
+[mcp_servers.stitch.http_headers]
+X-Goog-Api-Key = "AQ.Ab8RN6LP64SGxgeuRPMdzk36-GaNHikfupwaHy_8D7uUKefSWA"
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+
+[features]
+multi_agent = true
+
+[plugins."vercel@openai-curated"]
+enabled = true
+
+[projects.'C:\Users\abdal\OneDrive - Ain Shams National University\Desktop\New folder web - Copy']
+trust_level = "trusted"
+
+[projects.'c:\users\abdal\onedrive - ain shams national university\desktop\cma bel arabi']
+trust_level = "trusted"

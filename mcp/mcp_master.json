@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "ruflo": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "ruflo@latest", "mcp", "start"]
+    },
+    "ruv-swarm": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "ruv-swarm", "mcp", "start"]
+    },
+    "shadcn": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "shadcn@latest", "mcp"]
+    },
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@latest"]
+    },
+    "stitch": {
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${GOOGLE_API_KEY}"
+      }
+    },
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    "sequential-thinking": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "magic-21st-dev": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@21st-dev/magic@latest", "API_KEY=\"cc60a5c27dbdcd3f55b7d3a54f06e3030e6ba5f6d5ecb0c47cf8f31115feb652\""]
+    },
+    "idea-reality": {
+      "command": "cmd",
+      "args": ["/c", "uvx", "idea-reality-mcp"]
+    },
+    "claude-flow": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@claude-flow/cli"]
+    },
+    "ollama": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "ollama-mcp"]
+    }
+  }
+}

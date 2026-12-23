@@ -1,0 +1,78 @@
+# El 3awatleya 2.0 Cursor Rules
+
+## Stack
+- Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS 4
+- Supabase (Postgres + RLS + Auth + Storage)
+- AI providers: Groq primary, OpenRouter fallback, Gemini legacy/BYOK
+
+## Project Conventions
+- Use `@/` import alias.
+- Keep page routes under `src/app/[locale]/...`.
+- Use `apiFetch()` for client-side API requests.
+- Use Zod schemas in `src/lib/validation/api.ts` for all API payloads.
+- Keep domain logic in `src/lib/domain`.
+- Add Supabase migration SQL for any schema change.
+
+## Competitive API Safety
+- Never expose `correct_index` or `explanation` in gauntlet/arena play/start payloads.
+- Reveal correctness only after answer submission.
+- Server must compute final score/points from submitted answers and answer key.
+- Ignore or reject client-provided aggregate score fields.
+
+## AI Rules
+- Default to free-tier model routing.
+- Keep explicit fallback chains for model calls.
+- Apply endpoint rate limits before invoking providers.
+
+## UI & Motion Baseline
+- Keep a consistent liquid-glass visual language using shared primitives (`Card`, `Button`, `Input`) and `.glass-panel`.
+- Preserve existing product behavior/flows when doing UI redesign work.
+- Keep interactions snappy (target <= 300ms) and avoid long stagger delays on primary content.
+
+## Flash Quiz Integrity
+- Flash quiz generation must honor the exact requested `question_count`.
+- If model output exceeds count, trim deterministically; if it under-generates, run top-up generation attempts.
+- Rebalance/randomize correct-option placement server-side so indices vary across A-E and are not biased.
+
+## Better JSON Import
+- Accept both strict JSON (`a` as array, `correct` as number) and NotebookLM-style variants (`a` as labeled string, `correct` as letter).
+- Coerce letter answers (`A-E`) to zero-based indexes server-side before validation.
+
+## Didactic Notes/Summaries
+- Save study summaries using the user-provided creation title when available (fallback only when missing/invalid).
+- Remove placeholder lines like `Connections: [Link to ...]` and deduplicate repeated blocks before persisting summaries.
+- Keep summary rendering table-friendly in-app and in PDF export; support PDF dark mode toggle.
+- Notes workflow should support an `include_images` toggle (default ON) and honor it during concept generation.
+
+## Quality Gates
+- Run `npm run lint`.
+- Run `npm run typecheck`.
+- Run `npm run test:unit`.
+- Run critical Playwright scenarios before release.
+
+## Notes/Flash Reliability V2
+- Study Notes images can come from native PDF slides and web sources; default to web textbook-style diagrams first (Wikimedia Commons + CDC PHIL + curated local illustrations fallback).
+- Enforce GLOBAL image uniqueness across the ENTIRE summary:
+  - No duplicate image URLs (canonicalized)
+  - No duplicate PDF slide indexes across concepts
+  - No reusing the same point-signature image across concepts
+- Target 2-3 images per concept for good visual coverage:
+  - Minimum 2 images for any substantial content
+  - Maximum 3 images per concept
+  - Images must be placed INLINE with relevant content, not at the end
+- Web image style policy: textbook visuals only (`non_real`) such as diagrams/illustrations/schematics.
+- PDF slide policy: optional in hybrid mode, strictly confidence-gated for relevance, and de-prioritized versus web diagrams.
+- Image relevance is paramount:
+  - AI model MUST verify slide relevance by matching slide OCR summary to specific concept points
+  - Each image must have a clear "point_match" explaining which content it illustrates
+  - Reject images that don't match specific medical entities in the concept
+- Concept text generation and image retrieval are decoupled: generate concept text first, then request images in a separate API call.
+- Add a completeness guard for concept drafts; regenerate once on truncation/dangling markdown markers and surface `incomplete` if still unresolved.
+- Flash quiz generation must tolerate malformed/empty model output via JSON repair pass and partial-parse salvage before failing.
+- Better Questions import must always proceed when at least one valid question exists; expose a non-blocking quality score + warnings in API/UI.
+- Generated image policy:
+  - Prefer `CLOUDFLARE_IMAGE_API_URL` + `CLOUDFLARE_IMAGE_API_KEY` for generated visuals.
+  - Convert generated binaries to `data:image/...` before insertion to avoid broken third-party links (e.g., 1033).
+  - If generated endpoint fails, continue with stock illustration fallback instead of surfacing broken generated URLs.
+
+When starting a new project, use the idea_check MCP tool to check if similar projects already exist.

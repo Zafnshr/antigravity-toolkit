@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"],
+      "enabled": true,
+      "description": "Manages shadcn components"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "enabled": true,
+      "description": "Browser testing and QA tools"
+    },
+    "stitch": {
+      "url": "https://stitch.googleapis.com/mcp",
+      "enabled": true,
+      "headers": {
+        "X-Goog-Api-Key": "${GOOGLE_API_KEY}"
+      },
+      "description": "UI prototyping and design"
+    },
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp",
+      "enabled": true,
+      "description": "Database management (Supabase)"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/sequential-thinking-mcp@latest"],
+      "enabled": true,
+      "description": "Complex reasoning and problem decomposition"
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "description": "Documentation search and retrieval"
+    },
+    "magic-21st-dev": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@21st-dev/magic@latest",
+        "API_KEY=\"cc60a5c27dbdcd3f55b7d3a54f06e3030e6ba5f6d5ecb0c47cf8f31115feb652\""
+      ],
+      "enabled": true,
+      "description": "UI component generation from 21st.dev"
+    },
+    "idea-reality": {
+      "command": "uvx",
+      "args": ["idea-reality-mcp"],
+      "enabled": true,
+      "description": "Deep project ideation and concept analysis"
+    }
+  }
+}

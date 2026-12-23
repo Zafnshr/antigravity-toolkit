@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "ruflo": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "ruflo@latest", "mcp", "start"]
+    },
+    "ruv-swarm": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "ruv-swarm", "mcp", "start"]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "stitch": {
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${GOOGLE_API_KEY}"
+      }
+    },
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/sequential-thinking-mcp@latest"]
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "magic-21st-dev": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@21st-dev/magic@latest", "API_KEY=\"cc60a5c27dbdcd3f55b7d3a54f06e3030e6ba5f6d5ecb0c47cf8f31115feb652\""]
+    },
+    "idea-reality": {
+      "command": "uvx",
+      "args": ["idea-reality-mcp"]
+    },
+    "claude-flow": {
+      "command": "npx",
+      "args": ["-y", "@claude-flow/cli@latest"]
+    },
+    "ollama": {
+      "command": "npx",
+      "args": ["-y", "ollama-mcp"]
+    },
+    "free-claude-proxy": {
+      "command": "uv",
+      "args": ["run", "uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8082"],
+      "cwd": "c:\\Users\\abdal\\OneDrive - Ain Shams National University\\Desktop\\ahis project\\free-claude-code"
+    }
+  }
+}

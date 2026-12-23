@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "ruflo": {
+      "type": "local",
+      "command": ["npx", "-y", "ruflo@latest", "mcp", "start"],
+      "enabled": true
+    },
+    "ruv-swarm": {
+      "type": "local",
+      "command": ["npx", "-y", "ruv-swarm", "mcp", "start"],
+      "enabled": true
+    },
+    "shadcn": {
+      "type": "local",
+      "command": ["npx", "-y", "shadcn@latest", "mcp"],
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "enabled": true
+    },
+    "stitch": {
+      "type": "remote",
+      "url": "https://stitch.googleapis.com/mcp",
+      "enabled": true
+    },
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp",
+      "enabled": true
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "enabled": true
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "magic-21st-dev": {
+      "type": "local",
+      "command": ["npx", "-y", "@21st-dev/magic@latest", "API_KEY=\"cc60a5c27dbdcd3f55b7d3a54f06e3030e6ba5f6d5ecb0c47cf8f31115feb652\""],
+      "enabled": true
+    },
+    "idea-reality": {
+      "type": "local",
+      "command": ["uvx", "idea-reality-mcp"],
+      "enabled": true
+    },
+    "claude-flow": {
+      "type": "local",
+      "command": ["npx", "-y", "@claude-flow/cli"],
+      "enabled": true
+    },
+    "ollama": {
+      "type": "local",
+      "command": ["npx", "-y", "ollama-mcp"],
+      "enabled": true
+    }
+  }
+}
